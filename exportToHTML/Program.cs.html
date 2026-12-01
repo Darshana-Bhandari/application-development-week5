@@ -1,0 +1,79 @@
+<html>
+<head>
+<title>Program.cs</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #6c95eb;}
+.s1 { color: #d0d0d0;}
+.s2 { color: #bdbdbd;}
+.s3 { color: #c9a26d;}
+.s4 { color: #85c46c; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Program.cs</font>
+</center></td></tr></table>
+<pre><span class="s0">using </span><span class="s1">System</span><span class="s2">;</span>
+
+<span class="s0">class </span><span class="s1">Teacher</span>
+<span class="s2">{</span>
+    <span class="s0">public string </span><span class="s1">Name </span><span class="s2">{ </span><span class="s1">get</span><span class="s2">; </span><span class="s1">set</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">Teacher</span><span class="s2">(</span><span class="s0">string </span><span class="s1">name</span><span class="s2">)</span>
+    <span class="s2">{</span>
+        <span class="s1">Name </span><span class="s2">= </span><span class="s1">name</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public virtual void </span><span class="s1">Teaching</span><span class="s2">()</span>
+    <span class="s2">{</span>
+        <span class="s1">Console</span><span class="s2">.</span><span class="s1">WriteLine</span><span class="s2">(</span><span class="s3">&quot;Teacher teaches in English&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">SalaryInfo</span><span class="s2">()</span>
+    <span class="s2">{</span>
+        <span class="s1">Console</span><span class="s2">.</span><span class="s1">WriteLine</span><span class="s2">(</span><span class="s3">&quot;Teacher receives a monthly salary.&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s0">class </span><span class="s1">NepaliTeacher : Teacher</span>
+<span class="s2">{</span>
+    <span class="s0">public </span><span class="s1">NepaliTeacher</span><span class="s2">(</span><span class="s0">string </span><span class="s1">name</span><span class="s2">) </span><span class="s1">: </span><span class="s0">base</span><span class="s2">(</span><span class="s1">name</span><span class="s2">)</span>
+    <span class="s2">{</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public override void </span><span class="s1">Teaching</span><span class="s2">()</span>
+    <span class="s2">{</span>
+        <span class="s1">Console</span><span class="s2">.</span><span class="s1">WriteLine</span><span class="s2">(</span><span class="s3">&quot;Nepali teacher teaches in Nepali.&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s0">class </span><span class="s1">EnglishTeacher : Teacher</span>
+<span class="s2">{</span>
+    <span class="s0">public </span><span class="s1">EnglishTeacher</span><span class="s2">(</span><span class="s0">string </span><span class="s1">name</span><span class="s2">) </span><span class="s1">: </span><span class="s0">base</span><span class="s2">(</span><span class="s1">name</span><span class="s2">)</span>
+    <span class="s2">{</span>
+    <span class="s2">}</span>
+
+    <span class="s4">// No need to override Teaching()</span>
+<span class="s2">}</span>
+
+<span class="s0">class </span><span class="s1">Program</span>
+<span class="s2">{</span>
+    <span class="s0">static void </span><span class="s1">Main</span><span class="s2">()</span>
+    <span class="s2">{</span>
+        <span class="s1">NepaliTeacher nepali </span><span class="s2">= </span><span class="s0">new </span><span class="s1">NepaliTeacher</span><span class="s2">(</span><span class="s3">&quot;Ram&quot;</span><span class="s2">);</span>
+        <span class="s1">EnglishTeacher english </span><span class="s2">= </span><span class="s0">new </span><span class="s1">EnglishTeacher</span><span class="s2">(</span><span class="s3">&quot;John&quot;</span><span class="s2">);</span>
+
+        <span class="s1">Console</span><span class="s2">.</span><span class="s1">WriteLine</span><span class="s2">(</span><span class="s3">&quot;Nepali Teacher: &quot; </span><span class="s2">+ </span><span class="s1">nepali</span><span class="s2">.</span><span class="s1">Name</span><span class="s2">);</span>
+        <span class="s1">nepali</span><span class="s2">.</span><span class="s1">Teaching</span><span class="s2">();</span>
+        <span class="s1">nepali</span><span class="s2">.</span><span class="s1">SalaryInfo</span><span class="s2">();</span>
+
+        <span class="s1">Console</span><span class="s2">.</span><span class="s1">WriteLine</span><span class="s2">(</span><span class="s3">&quot;\nEnglish Teacher: &quot; </span><span class="s2">+ </span><span class="s1">english</span><span class="s2">.</span><span class="s1">Name</span><span class="s2">);</span>
+        <span class="s1">english</span><span class="s2">.</span><span class="s1">Teaching</span><span class="s2">();</span>
+        <span class="s1">english</span><span class="s2">.</span><span class="s1">SalaryInfo</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
